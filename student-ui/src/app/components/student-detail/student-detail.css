@@ -1,0 +1,115 @@
+.detail-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 28px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #f7faff, #fff);
+}
+
+.avatar {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.profile-header h2 {
+  margin: 0 0 4px;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.profile-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 10px 28px;
+}
+
+.detail-grid div {
+  min-height: 82px;
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-grid div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.detail-grid dt {
+  margin-bottom: 7px;
+  color: #7a8494;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.detail-grid dd {
+  margin: 0;
+  color: #293244;
+  font-weight: 700;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 700px) {
+  .detail-page .page-header {
+    align-items: stretch;
+  }
+
+  .profile-header {
+    padding: 22px 20px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    padding: 8px 20px;
+  }
+
+  .detail-grid div,
+  .detail-grid div:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-grid div:last-child {
+    border-bottom: 0;
+  }
+
+  .detail-actions {
+    flex-direction: column-reverse;
+    padding: 20px;
+  }
+
+  .detail-actions .button {
+    width: 100%;
+  }
+}

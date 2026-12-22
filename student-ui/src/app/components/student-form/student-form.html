@@ -1,0 +1,30 @@
+﻿<h2>{{ id() ? 'Edit Student' : 'Add Student' }}</h2>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (loaded()) {
+  <form #f="ngForm" (ngSubmit)="save()" class="card">
+    <label for="name">Name</label>
+    <input id="name" name="name" [(ngModel)]="student.name" required />
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" [(ngModel)]="student.email" required />
+
+    <label for="courseId">Course</label>
+    <select id="courseId" name="courseId" [(ngModel)]="student.courseId" required style="width: 100%; padding: 8px;">
+      @for (c of courses(); track c.id) {
+        <option [ngValue]="c.id">{{ c.title }} ({{ c.code }} - {{ c.credits }} credits)</option>
+      }
+    </select>
+
+    <label for="date">Enrollment date</label>
+    <input id="date" name="date" type="date" [(ngModel)]="student.enrollmentDate" required />
+
+    <div class="row">
+      <button type="submit" [disabled]="f.invalid">Save</button>
+      <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+}

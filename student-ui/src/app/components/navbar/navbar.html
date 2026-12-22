@@ -1,0 +1,13 @@
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Student Management</span>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/students" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Students</a>
+      <a routerLink="/students/new" routerLinkActive="active">Add Student</a>
+    </div>
+  </nav>
+</header>

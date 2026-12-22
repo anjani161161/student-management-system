@@ -1,0 +1,23 @@
+﻿# Other local projects in C:\AngularDotNet
+AngularApp1/
+ApiServer/
+client/
+TaskTrackerApi/
+
+# .NET / Visual Studio
+StudentApi/bin/
+StudentApi/obj/
+StudentApi/.vs/
+*.user
+*.suo
+
+# Angular / Node
+student-ui/node_modules/
+student-ui/dist/
+student-ui/.angular/
+student-ui/src_backup/
+student-ui/.vs/
+
+# OS / Editors
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+﻿<h2>Student Details</h2>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (student(); as s) {
+  <div class="card">
+    <p><strong>ID:</strong> {{ s.id }}</p>
+    <p><strong>Name:</strong> {{ s.name }}</p>
+    <p><strong>Email:</strong> {{ s.email }}</p>
+    <p><strong>Course:</strong> {{ s.course?.title }} ({{ s.course?.code }} — {{ s.course?.credits }} credits)</p>
+    <p><strong>Enrolled:</strong> {{ s.enrollmentDate | date: 'longDate' }}</p>
+    <div class="actions">
+      <a [routerLink]="['/students/edit', s.id]">Edit</a>
+      <a routerLink="/students">Back to list</a>
+    </div>
+  </div>
+}
